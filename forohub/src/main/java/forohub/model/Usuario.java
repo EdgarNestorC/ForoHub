@@ -1,120 +1,84 @@
 package forohub.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
 import java.time.LocalDateTime;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.Collection;
+import java.util.List;
 
-@Entity
-@Table(name = "Usuario")
+@Table(name = "usuarios")
+@Entity(name = "Usuario")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class Usuario {
+@EqualsAndHashCode(of = "id")
+public class Usuario implements UserDetails {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, length = 100)
+    @NotNull(message = "El nombre es obligatorio")
     private String nombre;
 
-    @Column(name = "correo_electronico", nullable = false, unique = true, length = 100)
-    private String correoElectronico;
+    @NotNull(message = "El campo email no puede ser nulo")
+    @Email(message = "Debe ser una dirección de correo electrónico válida")
+    private String email;
 
-    @Column(nullable = false, length = 255)
-    private String contrasena;
+    @NotNull(message = "El campo clave no puede ser nulo")
+    @Size(min = 6, max = 300, message = "La clave debe tener entre 6 y 300 caracteres")
+    private String clave;
 
-    @Column(nullable = false)
-    private Boolean activo = true;
-
-    @Column(name = "created_at", updatable = false)
+    @CreationTimestamp
+    @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
+    @UpdateTimestamp
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 
-    @ManyToMany
-    @JoinTable(
-            name = "Usuario_Perfil",
-            joinColumns = @JoinColumn(name = "usuario_id"),
-            inverseJoinColumns = @JoinColumn(name = "perfil_id")
-    )
-    private Set<Perfil> perfiles = new HashSet<>();
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of(new SimpleGrantedAuthority("ROLE_USER"));
+    }
 
-    @OneToMany(mappedBy = "autor")
-    private Set<Topico> topicos = new HashSet<>();
+    @Override
+    public String getPassword() {
+        return clave;
+    }
 
-    @OneToMany(mappedBy = "autor")
-    private Set<Respuesta> respuestas = new HashSet<>();
+    @Override
+    public String getUsername() {
+        return email;
+    }
+
+    @Override
+    public boolean isAccountNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isAccountNonLocked() {
+        return true;
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return true;
+    }
 }
-
-//@Table(name = "usuario")
-//@Entity(name = "Usuario")
-//@Getter
-//@Setter
-//@NoArgsConstructor
-//@AllArgsConstructor
-//@EqualsAndHashCode(of = "id")
-//public class Usuario implements UserDetails {
-//
-//    @Id
-//    @GeneratedValue(strategy = GenerationType.IDENTITY)
-//    private Long id;
-//
-//    @NotNull(message = "El nombre es obligatorio")
-//    private String nombre;
-//
-//    @NotNull(message = "El campo email no puede ser nulo")
-//    @Email(message = "Debe ser una dirección de correo electrónico válida")
-//    private String correoElectronico;
-//
-//    @NotNull(message = "El campo clave no puede ser nulo")
-//    @Size(min = 6, max = 300, message = "La clave debe tener entre 6 y 300 caracteres")
-//    private String contrasena;
-//
-//    @CreationTimestamp
-//    @Column(name = "created_at", nullable = false, updatable = false)
-//    private LocalDateTime createdAt;
-//
-//    @UpdateTimestamp
-//    @Column(name = "updated_at")
-//    private LocalDateTime updatedAt;
-//
-//    @Override
-//    public Collection<? extends GrantedAuthority> getAuthorities() {
-//        return List.of(new SimpleGrantedAuthority("ROLE_USER"));
-//    }
-//
-//    @Override
-//    public String getPassword() {
-//        return contrasena;
-//    }
-//
-//    @Override
-//    public String getUsername() {
-//        return correoElectronico;
-//    }
-//
-//    @Override
-//    public boolean isAccountNonExpired() {
-//        return true;
-//    }
-//
-//    @Override
-//    public boolean isAccountNonLocked() {
-//        return true;
-//    }
-//
-//    @Override
-//    public boolean isCredentialsNonExpired() {
-//        return true;
-//    }
-//
-//    @Override
-//    public boolean isEnabled() {
-//        return true;
-//    }
-//}

@@ -1,4 +1,4 @@
-package com.forohub.foro_api.dto;
+package forohub.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

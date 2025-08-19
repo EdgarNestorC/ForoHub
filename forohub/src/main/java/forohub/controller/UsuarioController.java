@@ -1,6 +1,6 @@
 package forohub.controller;
 
-import com.forohub.foro_api.dto.DatosNuevoUsuario;
+import forohub.dto.DatosNuevoUsuario;
 import forohub.model.Usuario;
 import forohub.service.UsuarioService;
 import io.swagger.v3.oas.annotations.Operation;

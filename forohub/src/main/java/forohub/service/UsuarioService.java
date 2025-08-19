@@ -1,6 +1,6 @@
 package forohub.service;
 
-import com.forohub.foro_api.dto.DatosNuevoUsuario;
+import forohub.dto.DatosNuevoUsuario;
 import forohub.model.Usuario;
 import forohub.repository.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,9 +20,9 @@ public class UsuarioService {
         // Crear una instancia de Usuario con los datos del DTO
         Usuario nuevoUsuario = new Usuario();
         nuevoUsuario.setNombre(datosNuevoUsuario.nombre());
-        nuevoUsuario.setCorreoElectronico(datosNuevoUsuario.email());
+        nuevoUsuario.setEmail(datosNuevoUsuario.email());
         // Encriptar la contraseña antes de guardarla en la base de datos
-        nuevoUsuario.setContrasena(passwordEncoder.encode(datosNuevoUsuario.clave()));
+        nuevoUsuario.setClave(passwordEncoder.encode(datosNuevoUsuario.clave()));
 
         // Guardar el nuevo usuario en la base de datos
         return usuarioRepository.save(nuevoUsuario);

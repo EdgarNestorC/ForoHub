@@ -1,15 +1,16 @@
-package com.forohub.foro_api.dto;
+package forohub.dto;
 
+import forohub.model.Curso;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 public record DatosRegistroTopico(
-        @NotBlank(message = "El título es obligatorio")
+        @NotBlank(message = "El título es obligatorio.")
         String titulo,
-        @NotBlank(message = "El mensaje es obligatorio")
+        @NotBlank(message = "El mensaje es obligatorio.")
         String mensaje,
-        @NotNull(message = "El ID del autor es obligatorio")
-        Long autorId,
-        @NotNull(message = "El ID del curso es obligatorio")
-        Long cursoId
-) {}
+        @NotBlank(message = "El autor es obligatorio.")
+        String autor,
+        @NotNull(message = "El curso es obligatorio.")
+        Curso curso) {
+}

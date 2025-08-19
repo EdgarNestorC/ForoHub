@@ -1,4 +1,4 @@
-package com.forohub.foro_api.dto;
+package forohub.dto;
 
 public record DatosAutenticacionUsuario(String email, String clave) {
 }

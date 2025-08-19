@@ -1,7 +1,7 @@
 package forohub.controller;
 
-import com.forohub.foro_api.dto.DatosAutenticacionUsuario;
-import com.forohub.foro_api.infra.security.DatosJWTToken;
+import forohub.dto.DatosAutenticacionUsuario;
+import forohub.infra.security.DatosJWTToken;
 import forohub.infra.security.TokenService;
 import forohub.model.Usuario;
 import io.swagger.v3.oas.annotations.Operation;

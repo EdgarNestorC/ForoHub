@@ -1,4 +1,4 @@
-package com.forohub.foro_api.infra.security;
+package forohub.infra.security;
 
 public record DatosJWTToken(String jwTtoken) {
 }

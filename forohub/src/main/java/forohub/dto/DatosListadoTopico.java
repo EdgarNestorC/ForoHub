@@ -1,21 +1,25 @@
 package forohub.dto;
 
 import forohub.model.Topico;
+import forohub.model.Curso;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 public record DatosListadoTopico(
         Long id,
         String titulo,
+        List<DatosListadoMensaje> mensajes,
         String status,
-        String autor,
-        String curso
-) {
-    public DatosListadoTopico(Topico topico) {
-        this(
-                topico.getId(),
+        Curso curso) {
+
+    public DatosListadoTopico(Topico topico){
+        this(topico.getId(),
                 topico.getTitulo(),
-                topico.getStatus().toString(),
-                topico.getAutor().getNombre(),
-                topico.getCurso().getNombre()
-        );
+                topico.getMensajes().stream()
+                        .map(DatosListadoMensaje::new)
+                        .collect(Collectors.toList()),
+                topico.getStatus(),
+                topico.getCurso());
     }
 }

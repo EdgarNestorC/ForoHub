@@ -1,10 +1,5 @@
 package forohub.controller;
-
-import com.forohub.foro_api.dto.*;
-import com.forohub.foro_api.model.*;
-import forohub.dto.DatosListadoMensaje;
-import forohub.dto.DatosListadoTopico;
-import forohub.dto.DatosNuevoMensaje;
+import forohub.dto.*;
 import forohub.model.Topico;
 import forohub.service.TopicoService;
 import io.swagger.v3.oas.annotations.Operation;
